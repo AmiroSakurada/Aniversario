@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>🎂 Feliz Aniversário, Minha Irmã! 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========== TELA: MENU ========== -->
+  <div id="screen-menu" class="screen active">
+    <canvas id="bgStarsCanvas" class="bg-canvas"></canvas>
+    <div class="menu-container">
+      <div class="menu-badge">🎂 Especial de Aniversário 🎂</div>
+      <div class="menu-title-wrap">
+        <div class="kawaii-title sub">✨ Para a Melhor</div>
+        <div class="kawaii-title big">Irmã do Mundo</div>
+        <div class="kawaii-title tag">nutricionista favorita 🥗</div>
+      </div>
+      <div class="menu-character">
+        <canvas id="menuCharCanvas" width="100" height="150"></canvas>
+      </div>
+      <div class="menu-hearts" aria-hidden="true">
+        <span class="float-heart" style="--d:0s;--x:8%">💖</span>
+        <span class="float-heart" style="--d:0.6s;--x:82%">🌸</span>
+        <span class="float-heart" style="--d:1.2s;--x:48%">⭐</span>
+        <span class="float-heart" style="--d:1.8s;--x:22%">💕</span>
+        <span class="float-heart" style="--d:2.4s;--x:68%">🌟</span>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn-kawaii primary" id="btn-start">
+          <span class="btn-icon">🎮</span><span>Começar Aventura</span>
+        </button>
+        <button class="btn-kawaii ghost" id="btn-sound">
+          <span id="sound-label">🔊 Som: Ligado</span>
+        </button>
+      </div>
+      <div class="menu-footer">feito com muito 💖 pelo seu irmão</div>
+    </div>
+  </div>
+
+  <!-- ========== TELA: INTRO / HISTÓRIA ========== -->
+  <div id="screen-intro" class="screen">
+    <div class="story-bg" id="storyBg"></div>
+    <div class="story-box">
+      <canvas id="storyCanvas" width="400" height="200" class="story-canvas"></canvas>
+      <div class="story-text-box">
+        <div class="story-speaker" id="storySpeaker"></div>
+        <div class="story-text" id="storyText"></div>
+      </div>
+      <div class="story-actions">
+        <div class="story-progress"><span id="storyStep">1</span> / <span id="storyTotal">5</span></div>
+        <button class="btn-story-next" id="btn-story-next">▶ Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TELA: JOGO ========== -->
+  <div id="screen-game" class="screen">
+    <canvas id="gameSceneBg" class="bg-canvas game-scene-bg"></canvas>
+    <div class="game-deco" aria-hidden="true">
+      <span class="deco deco-cloud" style="top:4%;left:4%">☁️</span>
+      <span class="deco deco-cloud" style="top:7%;left:58%">☁️</span>
+      <span class="deco deco-star" style="top:14%;left:92%">⭐</span>
+      <span class="deco deco-star" style="top:22%;left:2%">✨</span>
+      <span class="deco deco-flower" style="bottom:4%;left:6%">🌸</span>
+      <span class="deco deco-flower" style="bottom:4%;right:6%">🌸</span>
+      <span class="deco deco-balloon" style="top:8%;left:48%">🎈</span>
+    </div>
+    <div class="game-ui">
+      <div class="game-character-area">
+        <canvas id="gameCharCanvas" width="120" height="180"></canvas>
+        <div class="char-speech-bubble" id="charBubble" style="display:none"></div>
+      </div>
+      <div class="mug-area">
+        <div class="mug-label" id="mugLabel">Canequinha Mágica ☕</div>
+        <canvas id="mugCanvas" width="200" height="220"></canvas>
+        <div class="mug-message-reveal" id="mugMessage"></div>
+      </div>
+      <div class="action-area">
+        <div class="action-title">Escolha a água:</div>
+        <div class="water-buttons">
+          <button class="btn-water hot" id="btn-hot" onclick="pourWater('hot')">
+            <span class="water-icon">🔥</span><span>Quente</span>
+          </button>
+          <button class="btn-water cold" id="btn-cold" onclick="pourWater('cold')">
+            <span class="water-icon">❄️</span><span>Fria</span>
+          </button>
+        </div>
+        <button class="btn-reset" id="btn-reset" onclick="resetMug()" style="display:none">🔄 Usar de novo</button>
+      </div>
+    </div>
+    <button class="btn-back" onclick="goToMenu()">← Menu</button>
+  </div>
+
+  <!-- ========== TELA: FINAL ========== -->
+  <div id="screen-final" class="screen">
+    <canvas id="finalBgCanvas" class="bg-canvas"></canvas>
+    <div class="final-content">
+      <div class="final-fireworks" id="fireworks"></div>
+      <div class="final-title">🎂 Feliz Aniversário! 🎂</div>
+      <div class="final-character">
+        <canvas id="finalCharCanvas" width="160" height="240"></canvas>
+      </div>
+      <div class="final-message">
+        <p>Para minha irmã incrível,<br>que ilumina tudo ao redor. 🌟</p>
+        <p>Você é minha <strong>nutricionista favorita</strong>,<br>minha <strong>melhor amiga</strong> e minha
+          <strong>heroína</strong>.
+        </p>
+        <p>Que esse ano seja tão lindo<br>quanto você é! 💖</p>
+      </div>
+      <button class="btn-kawaii primary final-btn" onclick="restartGame()">🎮 Jogar de Novo!</button>
+    </div>
+  </div>
+
+  <!-- Áudios -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="irma.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="sfxWater" preload="auto">
+    <source src="agua.m4a" type="audio/mp4">
+  </audio>
+
+  <script src="game.js"></script>
+</body>
+
+</html>
